@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mehmood Khan — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f9f6f0;
+      --ink: #1a1814;
+      --muted: #6b6560;
+      --accent: #8b5e3c;
+      --line: #e0d8ce;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(249,246,240,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 6rem 6rem;
+    }
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.6rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.4s;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 400px;
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.6s;
+    }
+    .hero-cta {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background 0.25s, color 0.25s;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.8s;
+    }
+    .hero-cta:hover { background: var(--ink); color: var(--cream); }
+
+    .hero-right {
+      position: relative;
+      background: #ede8e0;
+      display: flex; align-items: flex-end; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, var(--line) 39px, var(--line) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, var(--line) 39px, var(--line) 40px);
+      opacity: 0.5;
+    }
+    .hero-initials {
+      position: relative;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(12rem, 22vw, 22rem);
+      font-weight: 300;
+      line-height: 1;
+      color: rgba(139,94,60,0.12);
+      letter-spacing: -0.05em;
+      user-select: none;
+      padding-bottom: 2rem;
+      animation: fadeIn 1.2s ease forwards 0.5s;
+      opacity: 0;
+    }
+    .hero-location {
+      position: absolute;
+      top: 3rem; right: 3rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    /* SECTIONS COMMON */
+    section { padding: 6rem 6rem; }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 3rem;
+    }
+
+    /* ABOUT */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6rem;
+      border-top: 1px solid var(--line);
+    }
+    .about-left {}
+    .about-right p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.4rem;
+    }
+    .about-right p strong { color: var(--ink); font-weight: 500; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .stat-item {
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      background: white;
+    }
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* EDUCATION */
+    #education {
+      background: white;
+      border-top: 1px solid var(--line);
+    }
+    .edu-grid { display: flex; flex-direction: column; gap: 0; }
+    .edu-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 3rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .edu-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .edu-degree {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+    .edu-institution {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .edu-marks {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.2rem 0.7rem;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    /* SKILLS */
+    #skills {
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .skill-card {
+      padding: 1.8rem 1.4rem;
+      border: 1px solid var(--line);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .skill-icon { font-size: 1.4rem; margin-bottom: 0.8rem; }
+    .skill-name {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+    .skill-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+    /* ACHIEVEMENTS */
+    #achievements {
+      background: var(--ink);
+      color: var(--cream);
+      border-top: 1px solid var(--line);
+    }
+    #achievements .section-label { color: #c9a882; }
+    #achievements .section-title { color: var(--cream); }
+    .achievements-list { display: flex; flex-direction: column; }
+    .achievement-item {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 2rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      align-items: start;
+    }
+    .achievement-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: rgba(201,168,130,0.4);
+      line-height: 1;
+    }
+    .achievement-title {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+    .achievement-desc { font-size: 0.88rem; color: rgba(249,246,240,0.5); }
+
+    /* CONTACT */
+    #contact {
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .contact-left .section-title { margin-bottom: 1rem; }
+    .contact-left p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-email {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 0.2rem;
+      transition: opacity 0.2s;
+    }
+    .contact-email:hover { opacity: 0.7; }
+
+    .contact-info-list { list-style: none; }
+    .contact-info-list li {
+      display: flex;
+      gap: 1rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+    .contact-info-list span:first-child {
+      width: 100px;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      flex-shrink: 0;
+      padding-top: 0.1rem;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 6rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { gap: 1.4rem; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 6rem 2rem 4rem; }
+      .hero-right { min-height: 280px; }
+      section { padding: 4rem 2rem; }
+      #about, #skills, #contact { grid-template-columns: 1fr; gap: 2.5rem; }
+      .edu-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">Mehmood Khan</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-tag">Linguist · Writer · Athlete</p>
+      <h1 class="hero-name">Mehmood<br><em>Khan</em></h1>
+      <p class="hero-desc">BS Linguistics student at GC University Lahore. Published writer, former police officer, squash champion, and horse rider from District Bannu, KPK.</p>
+      <a href="#contact" class="hero-cta">Get in Touch</a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-pattern"></div>
+      <div class="hero-initials">MK</div>
+      <p class="hero-location">Lahore · Pakistan</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-left">
+      <p class="section-label reveal">Who I Am</p>
+      <h2 class="section-title reveal">A man of<br><em style="font-family:'Cormorant Garamond',serif; font-style:italic;">many worlds</em></h2>
+    </div>
+    <div class="about-right">
+      <p class="reveal">I am <strong>Mehmood Khan</strong>, born and raised in <strong>District Bannu, Khyber Pakhtunkhwa</strong>. My journey has taken me from the courts of regional squash championships to the halls of GC University Lahore, where I am currently pursuing a <strong>BS in English Linguistics</strong>.</p>
+      <p class="reveal">Beyond academics, I have served as a <strong>Police Officer in Khyber Pakhtunkhwa Police</strong> on a permanent post — a role that shaped my discipline and commitment to public service. My deepest aim in life is <strong>to serve humanity</strong> in whatever capacity I can.</p>
+      <p class="reveal">I am a published writer, with articles on <strong>linguistics, current affairs, and international relations</strong> appearing in national and international newspapers. Whether on horseback, on the squash court, or at my writing desk — I pursue everything with full dedication.</p>
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-number">1068</div>
+          <div class="stat-label">Matric Score / 1100</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number">927</div>
+          <div class="stat-label">FSc Score / 1100</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number">2+</div>
+          <div class="stat-label">Years as Squash Captain</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Commitment to Humanity</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label reveal">My Academic Path</p>
+    <h2 class="section-title reveal">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-item reveal">
+        <div class="edu-year">Present</div>
+        <div>
+          <div class="edu-degree">BS English Linguistics</div>
+          <div class="edu-institution">GC University Lahore, Punjab</div>
+        </div>
+      </div>
+      <div class="edu-item reveal">
+        <div class="edu-year">FSc</div>
+        <div>
+          <div class="edu-degree">Faculty of Science (FSc)</div>
+          <div class="edu-institution">Fazl-e-Haq College, Mardan</div>
+          <span class="edu-marks">927 / 1100</span>
+        </div>
+      </div>
+      <div class="edu-item reveal">
+        <div class="edu-year">Matric</div>
+        <div>
+          <div class="edu-degree">Secondary School Certificate (Matric)</div>
+          <div class="edu-institution">Islamia College, Peshawar</div>
+          <span class="edu-marks">1068 / 1100</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div>
+      <p class="section-label reveal">What I Do</p>
+      <h2 class="section-title reveal">Skills &amp;<br>Expertise</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">✍️</div>
+        <div class="skill-name">Academic & Creative Writing</div>
+        <div class="skill-desc">Published articles on linguistics, current affairs, and international relations in national and international newspapers.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">Linguistics & Language</div>
+        <div class="skill-desc">Formal study of English Linguistics with proficiency in Pashto, Urdu, and English.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🗺️</div>
+        <div class="skill-name">Geopolitics & IR</div>
+        <div class="skill-desc">Deep interest and published commentary on international relations, South Asia, and global affairs.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🎙️</div>
+        <div class="skill-name">Public Speaking & Leadership</div>
+        <div class="skill-desc">Experience leading literary discussions, student societies, and team captaincy.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🏛️</div>
+        <div class="skill-name">Law Enforcement</div>
+        <div class="skill-desc">Served as a police officer in Khyber Pakhtunkhwa Police — building discipline and public service values.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🏇</div>
+        <div class="skill-name">Sports & Athletics</div>
+        <div class="skill-desc">Professional squash player, tent pegging champion, horse rider, and cricket player.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <p class="section-label reveal">Highlights</p>
+    <h2 class="section-title reveal">Key Achievements</h2>
+    <div class="achievements-list">
+      <div class="achievement-item reveal">
+        <div class="achievement-num">01</div>
+        <div>
+          <div class="achievement-title">All Pakistan Squash Championship 2021</div>
+          <div class="achievement-desc">Represented Mardan Region at the All Pakistan Squash Championship held at GC University Lahore in 2021.</div>
+        </div>
+      </div>
+      <div class="achievement-item reveal">
+        <div class="achievement-num">02</div>
+        <div>
+          <div class="achievement-title">Regional Squash Captain — Mardan (2 Years)</div>
+          <div class="achievement-desc">Served as captain of the regional squash team of Mardan for two consecutive years, leading the team in national competitions.</div>
+        </div>
+      </div>
+      <div class="achievement-item reveal">
+        <div class="achievement-num">03</div>
+        <div>
+          <div class="achievement-title">Published Writer — National & International Press</div>
+          <div class="achievement-desc">Articles on linguistics, current affairs, and international relations published in several national and international newspapers.</div>
+        </div>
+      </div>
+      <div class="achievement-item reveal">
+        <div class="achievement-num">04</div>
+        <div>
+          <div class="achievement-title">Tent Pegging & Horse Riding Champion</div>
+          <div class="achievement-desc">Won multiple tent pegging championships and recognized as best player in horse riding and cricket at college level.</div>
+        </div>
+      </div>
+      <div class="achievement-item reveal">
+        <div class="achievement-num">05</div>
+        <div>
+          <div class="achievement-title">KPK Police Officer (Permanent Post)</div>
+          <div class="achievement-desc">Served as a police officer in Khyber Pakhtunkhwa Police on a permanent government position — a testament to discipline and public service.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-left">
+      <p class="section-label reveal">Let's Connect</p>
+      <h2 class="section-title reveal">Get in<br>Touch</h2>
+      <p class="reveal">Whether for collaboration, writing opportunities, or a conversation — I'd love to hear from you.</p>
+      <a href="mailto:atkhan6333@gmail.com" class="contact-email reveal">atkhan6333@gmail.com</a>
+    </div>
+    <div>
+      <ul class="contact-info-list">
+        <li class="reveal"><span>Location</span><span>District Bannu, KPK / Lahore, Punjab</span></li>
+        <li class="reveal"><span>University</span><span>GC University Lahore</span></li>
+        <li class="reveal"><span>Degree</span><span>BS English Linguistics</span></li>
+        <li class="reveal"><span>Languages</span><span>Pashto, Urdu, English</span></li>
+        <li class="reveal"><span>Email</span><span>atkhan6333@gmail.com</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 Mehmood Khan. All rights reserved.</span>
+    <span>Bannu · Lahore · Pakistan</span>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
